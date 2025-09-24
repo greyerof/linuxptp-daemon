@@ -64,6 +64,8 @@ func DiscoverPTPDevices() ([]string, error) {
 
 	for _, dev := range net.NICs {
 		// glog.Infof("grabbing NIC timestamp capability for %v", dev.Name)
+		glog.Infof("NIC: %v", dev)
+		glog.Infof("NIC PCI address: %v", dev.PCIAddress)
 		cmd := exec.Command(ethtoolPath, "-T", dev.Name)
 		cmd.Stdout = &out
 		err := cmd.Run()
